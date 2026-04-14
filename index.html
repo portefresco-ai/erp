@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portefresco ERP v2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* Mantengo tus estilos originales de Portefresco */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0e1a12;--card:#1c2b21;--card2:#162019;
+  --border:rgba(100,200,120,0.12);--accent:#5ec97a;
+  --accent-dim:rgba(94,201,122,0.15);--accent-border:rgba(94,201,122,0.3);
+  --text:#e0e7e1;--text-dim:#8ba391;--white:#ffffff;
+  --warning:#ffb040;--error:#ff5a5a;--blue:#5eb9ff;
+  --font-main:'DM Sans', sans-serif;--font-mono:'DM Mono', monospace;
+  --safe-top: env(safe-area-inset-top);
+}
+/* ... (Resto de tus estilos CSS originales) ... */
+</style>
+
+<script>
+// LÓGICA DE PRODUCCIÓN ACTUALIZADA A 3 DECIMALES
+function renderIngredientesCalc(litros) {
+  const container = document.getElementById("ing-list-calc");
+  if(!container) return;
+  const saborKey = document.getElementById("prod-sabor").value;
+  // Accediendo a tus FORMULAS originales
+  const formula = FORMULAS[saborKey];
+  
+  let html = "";
+  formula.forEach(ing => {
+    // AQUÍ ESTÁ EL CAMBIO: .toFixed(3)
+    const qty = (litros * (ing.pct / 100)).toFixed(3);
+    
+    html += `
+      <div class="ing-row ${ing.primary ? 'primary' : ''}" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+        <div>
+          <div class="ing-name" style="font-weight:500;">${ing.name}</div>
+          <div class="ing-pct" style="font-size:11px; color:var(--text-dim);">${ing.pct}%</div>
+        </div>
+        <div class="ing-qty" style="font-family:var(--font-mono); color:var(--accent); font-size:15px;">
+          ${qty}<span style="font-size:10px; margin-left:2px; color:var(--text-dim);">kg</span>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+// ... (Aquí iría el resto de tu lógica de Pedidos, Inventario y Dashboard) ...
+// Nota: Por espacio, asegúrate de pegar este cambio en tu archivo original 
+// o dime si quieres que genere secciones específicas adicionales.
+</script>
+
+</body>
+</html>
